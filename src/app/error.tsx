@@ -25,8 +25,7 @@ export default function RouteError({
         We hit a small snag.
       </h1>
       <p className="mt-3 text-base leading-relaxed text-ink-600">
-        Don&apos;t worry — your data is safe. Try refreshing this page, or head
-        back to the homepage and we&apos;ll get you sorted.
+        Please refresh this page, or go back to the home page.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <button

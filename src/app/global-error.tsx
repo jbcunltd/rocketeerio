@@ -64,8 +64,7 @@ export default function GlobalError({
             We&apos;re having a moment.
           </h1>
           <p style={{ marginTop: 12, color: "#475569", lineHeight: 1.55 }}>
-            Our team has been pinged. Please refresh the page — if it keeps
-            happening, head back to the homepage and we&apos;ll get you sorted.
+            Please refresh the page. If it keeps happening, go back to the home page.
           </p>
           <div
             style={{

@@ -1,8 +1,8 @@
 {
   "name": "Rocketeerio",
   "short_name": "Rocketeerio",
-  "description": "AI-powered Facebook lead conversion system.",
-  "start_url": "/dashboard/josh-for-sales",
+  "description": "Business software for Philippine companies.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1B2A4A",

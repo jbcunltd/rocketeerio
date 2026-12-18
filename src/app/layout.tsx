@@ -4,12 +4,6 @@ import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { FloatingCTA } from "@/components/floating-cta";
-import { ExitIntentPopup } from "@/components/exit-intent-popup";
-import { ConditionalChrome } from "@/components/conditional-chrome";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
-import { MessengerChatPlugin } from "@/components/messenger-chat-plugin";
-import { PwaManager } from "@/components/pwa/pwa-manager";
 import { SkipToContent } from "@/components/skip-to-content";
 
 const inter = Inter({
@@ -31,55 +25,41 @@ const inter = Inter({
 
 const SITE_URL = "https://rocketeerio.com";
 
+const TITLE = "Rocketeerio | Business Software for Philippine Companies";
+const DESCRIPTION =
+  "Rocketeerio makes software for small and medium businesses in the Philippines. Our first product is indox, quotation software you can try free for 30 days.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Rocketeerio — AI Lead Qualification for Facebook Messenger",
+    default: TITLE,
     template: "%s | Rocketeerio",
   },
-  description:
-    "Connect your Facebook Page and let Josh, Rocketeerio's AI sales agent, qualify Messenger leads 24/7 before handing hot prospects to you.",
-  keywords: [
-    "facebook leads not converting",
-    "auto reply facebook leads",
-    "facebook lead follow up automation",
-    "messenger lead qualification",
-    "facebook lead automation",
-    "AI sales agent Philippines",
-    "Facebook Messenger lead qualification",
-    "AI lead conversion",
-  ],
+  description: DESCRIPTION,
   authors: [{ name: "Rocketeerio" }],
   creator: "Rocketeerio",
   publisher: "Rocketeerio",
-  alternates: {
-    canonical: SITE_URL,
-  },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Rocketeerio",
-    title: "Rocketeerio — AI Lead Qualification for Facebook Messenger",
-    description:
-      "Connect your Facebook Page and let Josh, Rocketeerio's AI sales agent, qualify Messenger leads 24/7 before handing hot prospects to you.",
+    title: TITLE,
+    description: DESCRIPTION,
     locale: "en_US",
     images: [
       {
-        url: "/api/og?title=Hire%20Josh%20%E2%80%94%20Your%20AI%20Sales%20Hire&eyebrow=ROCKETEERIO&kicker=Josh%20replies%20to%20every%20Meta%20lead%20in%20under%2060%20seconds.",
-        width: 1200,
-        height: 630,
-        alt: "Rocketeerio AI lead qualification platform for Facebook Messenger",
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "Rocketeerio",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Rocketeerio — AI Lead Qualification for Facebook Messenger",
-    description:
-      "Connect your Facebook Page and let Josh, Rocketeerio's AI sales agent, qualify Messenger leads 24/7 before handing hot prospects to you.",
-    images: [
-      "/api/og?title=Hire%20Josh%20%E2%80%94%20Your%20AI%20Sales%20Hire&eyebrow=ROCKETEERIO&kicker=Josh%20replies%20to%20every%20Meta%20lead%20in%20under%2060%20seconds.",
-    ],
+    card: "summary",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/icon-512.png"],
   },
   robots: {
     index: true,
@@ -127,9 +107,8 @@ export default function RootLayout({
     "@type": "Organization",
     name: "Rocketeerio",
     url: SITE_URL,
-    logo: `${SITE_URL}/logo.svg`,
-    description:
-      "Rocketeerio is an AI lead qualification platform for small businesses. Josh connects to Facebook Messenger, replies to incoming leads, qualifies prospects, and alerts owners when a lead is ready to buy.",
+    logo: `${SITE_URL}/icon-512.png`,
+    description: DESCRIPTION,
     sameAs: ["https://www.facebook.com/rocketeerio"],
     contactPoint: [
       {
@@ -146,11 +125,6 @@ export default function RootLayout({
     "@type": "WebSite",
     name: "Rocketeerio",
     url: SITE_URL,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_URL}/blog?q={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return (
@@ -164,8 +138,6 @@ export default function RootLayout({
         <meta name="theme-color" content="#0084FF" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.facebook.com" />
-        <link rel="dns-prefetch" href="https://m.me" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
@@ -176,21 +148,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-ink-900 font-sans">
-        <PwaManager />
         <SkipToContent />
-        <ConditionalChrome>
-          <SiteHeader />
-        </ConditionalChrome>
-        <RevealOnScroll />
+        <SiteHeader />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
-        <ConditionalChrome>
-          <SiteFooter />
-          <FloatingCTA />
-          <ExitIntentPopup />
-          <MessengerChatPlugin />
-        </ConditionalChrome>
+        <SiteFooter />
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-4QD2CXZ9MS"
         strategy="afterInteractive"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +17,10 @@ export default function NotFound() {
           404 · Page not found
         </span>
         <h1 className="mt-5 text-5xl sm:text-6xl font-bold tracking-tight text-ink-900">
-          This page went cold.
+          Page not found
         </h1>
         <p className="mt-4 text-lg text-ink-600">
-          But your Facebook leads don&apos;t have to. Head back to the homepage
-          or check our latest playbooks.
+          This page does not exist or has moved.
         </p>
         <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
@@ -30,13 +29,6 @@ export default function NotFound() {
           >
             <ArrowLeft className="h-4 w-4" />
             Back to homepage
-          </Link>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 rounded-xl border border-ink-300 bg-white px-5 py-3 text-sm font-semibold text-ink-900 hover:bg-ink-50 hover:border-brand-500"
-          >
-            Read the blog
-            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

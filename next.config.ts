@@ -41,13 +41,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "platform-lookaside.fbsbx.com",
-        pathname: "/platform/profilepic/**",
-      },
-    ],
   },
 
   async headers() {
@@ -77,17 +70,6 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Dynamic OG image: cache at the edge for a day, allow SWR.
-      {
-        source: "/api/og",
-        headers: [
-          {
-            key: "Cache-Control",
-            value:
-              "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
       // sitemap / robots: short edge cache, frequent revalidation.
       {
         source: "/(sitemap.xml|robots.txt)",
@@ -100,6 +82,21 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+
+  // Pages from the old product. Send old links to the home page.
+  async redirects() {
+    return [
+      "/pricing",
+      "/about",
+      "/blog",
+      "/blog/:path*",
+      "/testimonials",
+      "/login",
+      "/signup",
+      "/dashboard",
+      "/dashboard/:path*",
+    ].map((source) => ({ source, destination: "/", permanent: true }));
   },
 
   // Drop console.log in production, keep warn/error.
